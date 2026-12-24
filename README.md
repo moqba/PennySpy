@@ -118,6 +118,8 @@ first time a login is saved and kept in `secret.key` next to it, readable by its
   directory, because the key sits beside the data.
 - The API has no authentication of its own. Anyone who can reach it can start a scrape with a
   saved login, though they can never read the login. Keep it on your local network.
+- Requests that another website makes through your browser are refused (403). Behind a reverse
+  proxy, keep the `Host` header or send `X-Forwarded-Host`.
 - `PENNYSPY_CREDENTIALS_DIR` moves both files to another directory.
 
 ### Which login is used

@@ -3,6 +3,15 @@
 Release notes for GitHub Releases are sourced from this file. Each released version
 must have a matching `## [x.y.z]` section before merging to `main`.
 
+## [0.9.3] - 2026-12-24
+
+### Security
+
+- Other websites open in your browser can no longer call the API. It has no login and used to allow
+  every origin; requests whose `Origin` isn't PennySpy's own address now get a 403. The web UI,
+  curl and scripts work as before. A reverse proxy must keep the `Host` header or send
+  `X-Forwarded-Host`.
+
 ## [0.9.2] - 2026-11-15
 
 ### Fixed

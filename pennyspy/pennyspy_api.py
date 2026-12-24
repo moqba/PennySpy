@@ -14,7 +14,6 @@ load_dotenv()  # noqa: E402
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator
@@ -24,6 +23,7 @@ from pennyspy.credentials.store import CredentialStore
 from pennyspy.jobs.manager import JobManager
 from pennyspy.jobs.router import create_exports_router, create_jobs_router
 from pennyspy.logging_setup import setup_logging
+from pennyspy.origin_guard import OriginGuard
 from pennyspy.request_log import ResponseDeliveryLogger
 from pennyspy.scrapers.nbc.nbc import NationalBank
 from pennyspy.scrapers.router import create_scraper_router
@@ -139,13 +139,8 @@ app.include_router(
 
 API_PORT: Final[int] = int(os.getenv("PENNYSPY_PORT", "5056"))
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# The API has no login: without this, any website open in the user's browser could call it.
+app.add_middleware(OriginGuard)
 
 # Added last so it wraps everything else and sees the bytes as they go out to the client.
 app.add_middleware(ResponseDeliveryLogger)
